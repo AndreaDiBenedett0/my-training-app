@@ -1,0 +1,494 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Diario allenamento pallavolo</title>
+<meta name="theme-color" content="#1450a0">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@600;700&family=Inter:wght@400;500;600&display=swap">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#0a1120);--ink:light-dark(#0c1a2e,#e9eef7);--mut:light-dark(#566275,#9aa7bb);--card:light-dark(#ffffff,#111b2d);--soft:light-dark(#f1f4f9,#17233a);--line:light-dark(#dde3ec,#25344d);--court:light-dark(#1450a0,#0e3670);--court2:light-dark(#0e3d7d,#0a2a57);--sun:#ffc928;--ok:light-dark(#0b8a4c,#3ccf85);--warn:light-dark(#9a5200,#ffb35c)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html,body{margin:0}
+body{background:var(--bg);color:var(--ink);font:16px/1.5 Inter,system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:"Barlow Condensed",Inter,sans-serif;font-weight:700;line-height:1.05;margin:0}
+button{font:inherit;color:inherit;cursor:pointer}
+button:focus-visible,input:focus-visible,textarea:focus-visible{outline:3px solid var(--sun);outline-offset:2px}
+a{color:inherit}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<style>
+header{background:var(--court);color:#fff;padding:14px max(16px,4vw) 18px}
+.top{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:8px 12px;font-size:14px;max-width:880px;margin:0 auto}
+.brand{font-family:"Barlow Condensed",sans-serif;font-weight:700;font-size:20px;letter-spacing:.01em}
+.tb{display:flex;gap:8px;align-items:center;flex-wrap:wrap}
+.sy{border:0;border-radius:99px;background:var(--sun);color:#0c1a2e;font-weight:600;font-size:14px;min-height:40px;padding:0 14px}
+.sy.dirty{box-shadow:0 0 0 3px rgba(255,255,255,.55)}
+.st{font-size:13px;padding:4px 10px;border-radius:99px;background:rgba(255,255,255,.14);white-space:nowrap}
+.nav{display:grid;grid-template-columns:48px minmax(0,1fr) 48px;align-items:center;gap:8px;max-width:880px;margin:14px auto 0}
+.nav button{height:48px;border-radius:12px;border:0;background:rgba(255,255,255,.14);color:#fff;font-size:26px;line-height:1}
+.nav h1{font-size:clamp(32px,7vw,48px);text-align:center}
+.phl{text-align:center;margin:6px 0 0;font-size:15px;color:#dfe9ff}
+.phl b{color:var(--sun);font-weight:600}
+.tl{display:flex;height:10px;border-radius:6px;overflow:hidden;max-width:880px;margin:16px auto 0;background:rgba(255,255,255,.12);position:relative}
+.tl span{height:100%;border-right:2px solid var(--court);background:rgba(255,255,255,.28)}
+.tl span.past{background:rgba(255,255,255,.55)}
+.tl span.now{background:var(--sun)}
+.tll{display:flex;justify-content:space-between;max-width:880px;margin:4px auto 0;font-size:12px;color:#c7d6f2}
+.wk{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:6px;max-width:880px;margin:16px auto 0}
+.wk button{border:0;border-radius:12px;background:rgba(255,255,255,.1);color:#fff;padding:8px 2px;min-height:64px;display:grid;gap:2px;justify-items:center;align-content:center}
+.wk button.sel{background:#fff;color:var(--court2)}
+.wk .d{font-size:12px;opacity:.85}
+.wk .n{font-family:"Barlow Condensed",sans-serif;font-weight:700;font-size:22px;line-height:1}
+.wk .s{font-size:11px;line-height:1.15;text-align:center;overflow:hidden;text-overflow:ellipsis;max-width:100%;white-space:nowrap}
+.wk .dot{width:7px;height:7px;border-radius:50%;background:transparent}
+.wk .dot.on{background:var(--sun)}
+.wk .sel .dot.on{background:var(--ok)}
+</style>
+<header>
+  <div class="top"><span class="brand">Diario allenamento</span><span class="tb"><span class="st" id="st">Carico il piano…</span><button id="sync" class="sy">Salva su GitHub</button></span></div>
+  <div class="nav">
+    <button id="prev" aria-label="Giorno precedente">‹</button>
+    <div><h1 id="dt">&nbsp;</h1><p class="phl" id="phl">&nbsp;</p></div>
+    <button id="next" aria-label="Giorno successivo">›</button>
+  </div>
+  <div class="tl" id="tl" aria-hidden="true"></div>
+  <div class="tll"><span>dic 2026</span><span>set 2027</span></div>
+  <div class="wk" id="wk"></div>
+</header>
+
+<style>
+.tabs{display:flex;gap:8px;max-width:880px;margin:14px auto 0;padding:0 max(16px,4vw)}
+.tabs button{flex:1;min-height:44px;padding:0 4px;font-size:15px;border-radius:12px;border:1px solid var(--line);background:var(--card);font-weight:600}
+.tabs button.on{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+main{max-width:880px;margin:0 auto;padding:16px max(16px,4vw) 40px}
+.ban{border-radius:12px;padding:12px 14px;margin:0 0 12px;background:var(--soft);font-size:15px}
+.ban b{font-weight:600}
+.ban.hot{background:light-dark(#fff4cf,#3a2f0a)}
+.seg{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:6px;margin-top:8px}
+.seg button{min-height:44px;border-radius:10px;border:1px solid var(--line);background:var(--card);font-size:14px;padding:4px 6px}
+.seg button.on{background:var(--court);color:#fff;border-color:var(--court)}
+.sess{margin:22px 0 0}
+.sess h2{font-size:30px}
+.sess .sd{color:var(--mut);margin:4px 0 10px;font-size:15px}
+.ex{border:1px solid var(--line);border-radius:14px;padding:12px 14px;margin:10px 0;background:var(--card)}
+.ex h3{font-family:Inter,sans-serif;font-size:17px;font-weight:600;line-height:1.3}
+.pr{font-size:15px;margin:2px 0 0}
+.pr b{font-weight:600;color:var(--court)}
+:root[data-theme=dark] .pr b{color:var(--sun)}
+@media (prefers-color-scheme:dark){:root:not([data-theme=light]) .pr b{color:var(--sun)}}
+.nt{font-size:14px;color:var(--mut);margin:2px 0 0}
+.last{font-size:13px;color:var(--mut);margin:6px 0 0}
+.pair{border-left:4px solid var(--sun);padding-left:10px;margin:14px 0}
+.pair>.pl{font-size:13px;color:var(--mut);margin:0 0 -4px}
+.sets{display:grid;gap:6px;margin-top:10px}
+.set{display:grid;grid-template-columns:22px minmax(0,1fr) auto minmax(0,1fr) auto 48px;gap:6px;align-items:center}
+.set .sn{font-size:13px;color:var(--mut);text-align:center}
+.set .u{font-size:13px;color:var(--mut)}
+input,textarea{font:16px Inter,sans-serif;color:var(--ink);background:var(--soft);border:1px solid var(--line);border-radius:10px;padding:10px;width:100%;min-height:44px}
+.ok,.chip{min-height:44px;min-width:44px;border-radius:10px;border:1px solid var(--line);background:var(--card);font-weight:600}
+.ok.on,.chip.on{background:var(--ok);border-color:var(--ok);color:#fff}
+.chips{display:flex;flex-wrap:wrap;gap:6px;margin-top:10px}
+.val{display:grid;grid-template-columns:minmax(0,160px) auto;gap:8px;align-items:center;margin-top:10px}
+.rest{padding:18px;border-radius:14px;background:var(--soft);margin:10px 0;font-size:16px}
+.end{margin-top:24px;display:grid;gap:10px}
+.end label{font-weight:600;font-size:15px}
+.done{min-height:52px;border-radius:14px;border:0;background:var(--court);color:#fff;font-weight:600;font-size:17px}
+.done.on{background:var(--ok)}
+.msg{padding:28px 0;text-align:center;color:var(--mut)}
+.msg button{margin-top:12px;min-height:44px;padding:0 18px;border-radius:12px;border:0;background:var(--court);color:#fff;font-weight:600}
+fieldset{border:0;padding:0;margin:0;min-width:0}
+</style>
+<nav class="tabs">
+  <button id="t-day" class="on">Giorno</button>
+  <button id="t-prog">Progressi</button>
+  <button id="t-today">Oggi</button>
+  <button id="t-set">Opzioni</button>
+</nav>
+<main id="day"><p class="msg">Carico il piano…</p></main>
+
+<style>
+.prog h2{font-size:30px;margin:8px 0 10px}
+.tests{display:grid;gap:10px}
+.tr{border:1px solid var(--line);border-radius:14px;padding:12px 14px;background:var(--card)}
+.tr h3{font-family:Inter,sans-serif;font-size:16px;font-weight:600}
+.tv{display:flex;flex-wrap:wrap;gap:6px 14px;font-size:14px;color:var(--mut);margin-top:4px}
+.tv b{color:var(--ink);font-size:20px;font-family:"Barlow Condensed",sans-serif}
+.up{color:var(--ok);font-weight:600}.down{color:var(--warn);font-weight:600}
+.bars{display:grid;gap:6px;margin-top:6px}
+.br{display:grid;grid-template-columns:92px minmax(0,1fr) 36px;gap:8px;align-items:center;font-size:14px}
+.br i{display:block;height:14px;border-radius:7px;background:var(--court)}
+.br .bg{background:var(--soft);border-radius:7px}
+footer{max-width:880px;margin:0 auto;padding:0 max(16px,4vw) 40px;font-size:14px;color:var(--mut)}
+</style>
+<main id="prog" class="prog" hidden></main>
+<style>
+.setf{display:grid;gap:14px;max-width:560px}
+.setf label{display:grid;gap:4px;font-weight:600;font-size:15px}
+.setf small{font-weight:400;color:var(--mut);font-size:13px}
+.btns{display:flex;flex-wrap:wrap;gap:8px}
+.btns button,.btns label.fb{min-height:44px;padding:0 16px;border-radius:12px;border:1px solid var(--line);background:var(--card);font-weight:600;display:inline-flex;align-items:center;cursor:pointer}
+.btns .pri{background:var(--court);color:#fff;border-color:var(--court)}
+.out{min-height:1.5em;font-size:15px}
+</style>
+<main id="set" class="prog" hidden>
+  <h2>Impostazioni GitHub</h2>
+  <p class="nt">I dati si salvano sempre in questo browser. Con GitHub li salvi anche nel repository privato, come backup e per usarli da più dispositivi.</p>
+  <form class="setf" id="setform" autocomplete="off">
+    <label for="gh-owner">Utente GitHub<input id="gh-owner" autocapitalize="off" spellcheck="false"></label>
+    <label for="gh-repo">Repository dei dati (privato)<input id="gh-repo" autocapitalize="off" spellcheck="false" placeholder="allenamento-dati"></label>
+    <label for="gh-branch">Branch<input id="gh-branch" autocapitalize="off" spellcheck="false" placeholder="main"></label>
+    <label for="gh-path">File dei dati<input id="gh-path" autocapitalize="off" spellcheck="false" placeholder="log.json"></label>
+    <label for="gh-token">Token fine-grained<input id="gh-token" type="password" autocomplete="off" spellcheck="false"><small>Resta salvato solo in questo browser. Dagli accesso solo al repository dei dati, con permesso "Contents: Read and write".</small></label>
+    <div class="btns"><button class="pri" type="submit">Salva e prova la connessione</button><button type="button" id="gh-forget">Dimentica il token</button></div>
+    <p class="out" id="gh-out" role="status"></p>
+  </form>
+  <h2 style="margin-top:28px">Backup manuale</h2>
+  <div class="btns"><button type="button" id="exp">Scarica backup</button><label class="fb" for="imp">Importa backup<input id="imp" type="file" accept="application/json,.json" hidden></label></div>
+  <p class="out" id="bk-out" role="status"></p>
+</main>
+<footer>Le schede stanno nel file program.json del repository dell'app.</footer>
+
+<script>
+{
+const $=s=>document.querySelector(s);
+const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const pad=n=>String(n).padStart(2,'0');
+const ymd=d=>d.getFullYear()+'-'+pad(d.getMonth()+1)+'-'+pad(d.getDate());
+const parse=s=>{const[y,m,d]=s.split('-').map(Number);return new Date(y,m-1,d)};
+const add=(s,n)=>{const d=parse(s);d.setDate(d.getDate()+n);return ymd(d)};
+const diff=(a,b)=>Math.round((parse(a)-parse(b))/864e5);
+const monday=s=>{const d=parse(s);d.setDate(d.getDate()-(d.getDay()+6)%7);return ymd(d)};
+const DOW=['Domenica','Lunedì','Martedì','Mercoledì','Giovedì','Venerdì','Sabato'];
+const DS=['D','L','M','M','G','V','S'];
+const MON=['gennaio','febbraio','marzo','aprile','maggio','giugno','luglio','agosto','settembre','ottobre','novembre','dicembre'];
+const MS=['gen','feb','mar','apr','mag','giu','lug','ago','set','ott','nov','dic'];
+const longDate=s=>{const d=parse(s);return DOW[d.getDay()]+' '+d.getDate()+' '+MON[d.getMonth()]};
+const shortDate=s=>{const d=parse(s);return d.getDate()+' '+MS[d.getMonth()]};
+const hhmm=()=>{const d=new Date();return pad(d.getHours())+':'+pad(d.getMinutes())};
+
+const LK='diario-docs',CK='diario-gh',DK='diario-dirty';
+let P=null,cur=ymd(new Date()),view='day',docs={},dirty=false,syncing=false,autoT=null;
+
+function setSt(t){$('#st').textContent=t}
+function lsGet(k,d){try{const v=localStorage.getItem(k);return v==null?d:JSON.parse(v)}catch(e){return d}}
+function lsSet(k,v){try{localStorage.setItem(k,JSON.stringify(v));return true}catch(e){return false}}
+function setDirty(v){dirty=v;lsSet(DK,v);$('#sync').classList.toggle('dirty',v);$('#sync').textContent=v?'Salva su GitHub •':'Salva su GitHub'}
+
+function phaseOf(date){return P.phases.find(p=>date>=p.a&&date<=p.b)||null}
+function weekKey(date){return 'w-'+monday(date)}
+function getDoc(k){return docs[k]||null}
+function matchOf(date){const w=getDoc(weekKey(date));return (w&&w.match)||'none'}
+
+function plan(date){
+  const ph=phaseOf(date);if(!ph)return null;
+  const dow=parse(date).getDay();
+  let keys=(ph.days&&ph.days[date])||(ph.sch?P.sch[ph.sch][dow]:null)||[];
+  const week=ph.blk?Math.floor(diff(date,ph.a)/7)+1:0;
+  const deload=week===4;
+  keys=[...keys];
+  if(ph.blk&&deload&&dow===6&&!keys.includes('test'))keys.unshift('test');
+  const sess=keys.map(k=>{const id=ph.map&&(k in ph.map)?ph.map[k]:k;const s=P.sessions[id];return s?{id,...s}:null}).filter(Boolean);
+  return{ph,week,deload,dow,sess};
+}
+
+function adjust(it,c){
+  const t=it.t||'';let s=it.s||1,r=it.r||'',i=it.i||'';
+  if(c.ph.skip&&c.ph.skip[it.id]&&c.date<c.ph.skip[it.id])return null;
+  if(c.ph.mode==='tecnica'){if(/[xa]/.test(t))return null;s=Math.min(s,c.ph.tec||2);if(it.kg)i='RPE 5-6'}
+  if(c.ph.mode==='volume'&&/^[AB]$/.test(c.k||'')&&it.kg&&!/[xp]/.test(t)&&!/^mb/.test(it.id)&&it.i!=='leggero'){s=4;r='8-10'+(/gamba/.test(r)?' per gamba':/braccio/.test(r)?' per braccio':/lato/.test(r)?' per lato':'');i='RPE 7-8'}
+  if(c.week===3&&t.includes('m'))s+=1;
+  if(c.deload)s=Math.max(1,Math.ceil(s/2));
+  if(c.match==='mid'&&c.k==='B'){if(t.includes('p'))s=Math.max(1,Math.ceil(s/2));if(t.includes('l'))s=Math.max(1,s-1)}
+  if(c.match==='full'){
+    if(c.k==='B'){if(/[px]/.test(t))return null;if(t.includes('l'))s=Math.min(s,3)}
+    if(c.k==='A'){if(t.includes('x'))return null;if(t.includes('m'))s=Math.max(1,s-1)}
+  }
+  return{...it,s,r,i};
+}
+
+function lastFor(id,date){
+  const ks=Object.keys(docs).filter(k=>/^\d{4}-/.test(k)&&k<date).sort().reverse();
+  for(const k of ks){const a=docs[k].sets&&docs[k].sets[id];if(a&&a.some(x=>x&&(x.kg||x.r)))return{date:k,a}}
+  return null;
+}
+
+function blank(date){return{type:'day',key:date,date,sets:{},vals:{},note:'',done:false}}
+function edit(k,mk){if(!docs[k])docs[k]=mk();return docs[k]}
+function save(k){
+  docs[k].at=Date.now();
+  if(!lsSet(LK,docs))setSt('Memoria del browser piena: scarica un backup');
+  setDirty(true);
+  clearTimeout(autoT);
+  if(ghCfg())autoT=setTimeout(()=>sync(false),120000);
+}
+
+// ---------- GitHub ----------
+function ghCfg(){const c=lsGet(CK,null);return c&&c.token&&c.owner&&c.repo?{branch:'main',path:'log.json',...c}:null}
+function ghUrl(c){return 'https://api.github.com/repos/'+encodeURIComponent(c.owner)+'/'+encodeURIComponent(c.repo)+'/contents/'+c.path.split('/').map(encodeURIComponent).join('/')}
+function ghHead(c){return{'Authorization':'Bearer '+c.token,'Accept':'application/vnd.github+json','X-GitHub-Api-Version':'2022-11-28'}}
+function b64enc(s){const b=new TextEncoder().encode(s);let x='';for(let i=0;i<b.length;i+=8192)x+=String.fromCharCode(...b.subarray(i,i+8192));return btoa(x)}
+function b64dec(s){const x=atob(s.replace(/\s/g,''));const b=new Uint8Array(x.length);for(let i=0;i<x.length;i++)b[i]=x.charCodeAt(i);return new TextDecoder().decode(b)}
+function ghErr(r){const m={401:'token non valido o scaduto',403:'il token non ha i permessi sul repository',404:'repository non trovato (controlla nome e permessi del token)',409:'conflitto, riprova',422:'conflitto, riprova'};return new Error(m[r.status]||('errore '+r.status))}
+async function ghGet(c){
+  const r=await fetch(ghUrl(c)+'?ref='+encodeURIComponent(c.branch)+'&t='+Date.now(),{headers:ghHead(c),cache:'no-store'});
+  if(r.status===404){
+    const rr=await fetch('https://api.github.com/repos/'+encodeURIComponent(c.owner)+'/'+encodeURIComponent(c.repo),{headers:ghHead(c),cache:'no-store'});
+    if(rr.ok)return{data:null,sha:null};
+    throw ghErr(rr);
+  }
+  if(!r.ok)throw ghErr(r);
+  const j=await r.json();
+  let data=null;
+  if(j.content)data=JSON.parse(b64dec(j.content));
+  else if(j.download_url||j.git_url){const g=await fetch(j.git_url,{headers:ghHead(c),cache:'no-store'});if(!g.ok)throw ghErr(g);data=JSON.parse(b64dec((await g.json()).content))}
+  return{data,sha:j.sha};
+}
+async function ghPut(c,sha){
+  const body={message:'Diario '+ymd(new Date())+' '+hhmm(),content:b64enc(JSON.stringify({version:1,docs},null,1)),branch:c.branch};
+  if(sha)body.sha=sha;
+  const r=await fetch(ghUrl(c),{method:'PUT',headers:{...ghHead(c),'Content-Type':'application/json'},body:JSON.stringify(body)});
+  if(!r.ok)throw ghErr(r);
+}
+function merge(remote){
+  let changed=false;
+  const rd=(remote&&remote.docs)||{};
+  for(const k of Object.keys(rd)){
+    const a=docs[k],b=rd[k];
+    if(!b||typeof b!=='object')continue;
+    if(!a||(b.at||0)>(a.at||0)){docs[k]=b;changed=true}
+  }
+  if(changed)lsSet(LK,docs);
+  return changed;
+}
+async function sync(push){
+  const c=ghCfg();
+  if(!c){show('set');$('#gh-out').textContent='Inserisci i dati del repository per salvare su GitHub.';return false}
+  if(syncing)return false;
+  syncing=true;clearTimeout(autoT);setSt('Sincronizzo…');
+  try{
+    let tries=0;
+    for(;;){
+      const{data,sha}=await ghGet(c);
+      const changed=merge(data);
+      if(changed)refresh();
+      if(!push&&!dirty)break;
+      try{await ghPut(c,sha);break}
+      catch(e){if(++tries>1||!/conflitto/.test(e.message))throw e}
+    }
+    if(push||dirty)setDirty(false);
+    setSt('Su GitHub alle '+hhmm());
+    syncing=false;return true;
+  }catch(e){
+    setSt('GitHub: '+(e.message||'non raggiungibile'));
+    syncing=false;return false;
+  }
+}
+
+// ---------- render ----------
+function header(){
+  const p=plan(cur);
+  $('#dt').textContent=longDate(cur);
+  const phl=$('#phl');
+  if(p){
+    let t='<b>'+esc(p.ph.n)+'</b> · '+esc(p.ph.f);
+    if(p.week)t+=' · settimana '+p.week+' di 4';
+    phl.innerHTML=t;
+  }else phl.textContent=cur<P.phases[0].a?'Il piano parte lunedì 21 dicembre':'Piano concluso';
+  const a=P.phases[0].a,z=P.phases[P.phases.length-1].b,tot=diff(z,a)+1;
+  $('#tl').innerHTML=P.phases.map(ph=>{const w=(diff(ph.b,ph.a)+1)/tot*100;const c=cur>=ph.a&&cur<=ph.b?'now':cur>ph.b?'past':'';return '<span class="'+c+'" style="width:'+w.toFixed(2)+'%" title="'+esc(ph.n)+'"></span>'}).join('');
+  const m=monday(cur);
+  $('#wk').innerHTML=[0,1,2,3,4,5,6].map(i=>{
+    const d=add(m,i),pl=plan(d),dd=parse(d);
+    const main=pl?pl.sess.filter(s=>s.id!=='squadra'||pl.sess.length===1).map(s=>s.sh||s.n).join(' + '):'';
+    const doc=getDoc(d);
+    return '<button data-go="'+d+'" class="'+(d===cur?'sel':'')+'" aria-label="'+esc(longDate(d)+': '+main)+'"><span class="d">'+DS[dd.getDay()]+'</span><span class="n">'+dd.getDate()+'</span><span class="s">'+esc(main||'—')+'</span><span class="dot'+(doc&&doc.done?' on':'')+'"></span></button>';
+  }).join('');
+}
+
+function itemHTML(it,d,date){
+  const t=it.t||'';
+  const presc=[(it.s>1||!t.includes('c')?it.s+' × ':'')+(it.r||''),it.i,it.rest?'recupero '+it.rest:''].filter(Boolean).map(esc).join(' · ');
+  let h='<div class="ex"><h3>'+esc(it.n)+'</h3><p class="pr"><b>'+presc+'</b></p>'+(it.note?'<p class="nt">'+esc(it.note)+'</p>':'');
+  if(t.includes('v')){
+    const v=(d.vals&&d.vals[it.id])||'';
+    h+='<label class="val"><input id="f-'+it.id+'-v" inputmode="decimal" data-ex="'+it.id+'" data-f="val" value="'+esc(v)+'" aria-label="'+esc(it.n)+'"><span>'+esc(it.u)+'</span></label>';
+  }else if(it.kg){
+    const arr=(d.sets&&d.sets[it.id])||[];const L=lastFor(it.id,date);
+    h+='<div class="sets">';
+    for(let i=0;i<it.s;i++){
+      const s=arr[i]||{},l=(L&&L.a[i])||{};
+      h+='<div class="set"><span class="sn">'+(i+1)+'</span><input id="f-'+it.id+'-'+i+'-kg" inputmode="decimal" data-ex="'+it.id+'" data-i="'+i+'" data-f="kg" placeholder="'+esc(l.kg||'kg')+'" value="'+esc(s.kg||'')+'" aria-label="Serie '+(i+1)+' kg"><span class="u">kg</span><input id="f-'+it.id+'-'+i+'-r" inputmode="numeric" data-ex="'+it.id+'" data-i="'+i+'" data-f="r" placeholder="'+esc(l.r||'rip')+'" value="'+esc(s.r||'')+'" aria-label="Serie '+(i+1)+' ripetizioni"><span class="u">rip</span><button class="ok'+(s.ok?' on':'')+'" data-ex="'+it.id+'" data-i="'+i+'" data-f="ok" aria-pressed="'+(s.ok?'true':'false')+'" aria-label="Serie '+(i+1)+' fatta">✓</button></div>';
+    }
+    h+='</div>';
+    if(L)h+='<p class="last">Ultima volta ('+shortDate(L.date)+'): '+L.a.filter(x=>x&&(x.kg||x.r)).map(x=>esc((x.kg||'–')+' kg × '+(x.r||'–'))).join(' · ')+'</p>';
+  }else{
+    const arr=(d.sets&&d.sets[it.id])||[];
+    h+='<div class="chips">';
+    for(let i=0;i<it.s;i++){const on=arr[i]&&arr[i].ok;h+='<button class="chip'+(on?' on':'')+'" data-ex="'+it.id+'" data-i="'+i+'" data-f="ok" aria-pressed="'+(on?'true':'false')+'" aria-label="Serie '+(i+1)+' fatta">'+(it.s>1?i+1:'✓')+'</button>'}
+    h+='</div>';
+  }
+  return h+'</div>';
+}
+
+function renderDay(){
+  header();
+  const el=$('#day');
+  const p=plan(cur);
+  if(!p){
+    const before=cur<P.phases[0].a;
+    el.innerHTML='<div class="msg"><p>'+(before?'Il piano inizia lunedì 21 dicembre 2026 con le vacanze di Natale.':'Il piano annuale è finito: è il momento di prepararne uno nuovo.')+'</p>'+(before?'<button data-go="'+P.phases[0].a+'">Vai al 21 dicembre</button>':'')+'</div>';
+    return;
+  }
+  const d=getDoc(cur)||blank(cur);
+  const match=p.ph.match?matchOf(cur):'none';
+  let h='';
+  if(p.ph.mode==='tecnica')h+='<div class="ban">Carichi facili (RPE 5-6): lo scopo è imparare i movimenti, non faticare.</div>';
+  if(p.ph.mode==='volume')h+='<div class="ban">Fuori stagione: 4 × 8-10 a RPE 7-8 sugli esercizi con i pesi. Se la squadra si allena ancora, fai solo Palestra A e B.</div>';
+  if(p.deload)h+='<div class="ban hot"><b>Settimana di scarico.</b> Serie dimezzate, stessi carichi o -10%. Sabato: test.</div>';
+  else if(p.week===3)h+='<div class="ban hot"><b>Settimana 3, la più dura del blocco.</b> Una serie in più sugli esercizi principali.</div>';
+  if(p.ph.match){
+    const L={none:'In panchina o 1 set',mid:'2-3 set',full:'Partita intera'};
+    const R={none:'Scheda completa.',mid:'Palestra B: salti extra dimezzati e una serie in meno sugli esercizi di gambe.',full:'Palestra A: una serie in meno sui principali. Palestra B: niente salti extra né complementari, gambe al massimo 3 serie.'};
+    h+='<div class="ban"><b>Partita di questa settimana</b><div class="seg" role="group" aria-label="Set giocati">'+Object.keys(L).map(k=>'<button data-match="'+k+'" class="'+(match===k?'on':'')+'" aria-pressed="'+(match===k)+'">'+L[k]+'</button>').join('')+'</div><p class="nt" style="margin-top:8px">'+R[match]+'</p></div>';
+  }
+  const c={ph:p.ph,week:p.week,deload:p.deload,match,date:cur};
+  for(const s of p.sess){
+    h+='<section class="sess"><h2>'+esc(s.n)+'</h2>'+(s.d?'<p class="sd">'+esc(s.d)+'</p>':'');
+    const its=(s.it||[]).map(it=>adjust(it,{...c,k:s.k})).filter(Boolean);
+    if(!its.length){h+='<div class="rest">'+(s.id==='riposo'?'Oggi si recupera.':'Nessun esercizio da segnare.')+'</div>'}
+    let g=null;
+    its.forEach(it=>{
+      if(it.g&&it.g!==g){if(g)h+='</div>';g=it.g;h+='<div class="pair"><p class="pl">Alternati: una serie ciascuno, poi la pausa</p>'}
+      else if(!it.g&&g){h+='</div>';g=null}
+      h+=itemHTML(it,d,cur);
+    });
+    if(g)h+='</div>';
+    h+='</section>';
+  }
+  h+='<div class="end"><label for="note">Note del giorno</label><textarea id="note" rows="3" placeholder="Come ti sei sentito, dolori, sonno…">'+esc(d.note||'')+'</textarea><button id="done" class="done'+(d.done?' on':'')+'" aria-pressed="'+(!!d.done)+'">'+(d.done?'Giornata completata ✓':'Segna la giornata come completata')+'</button></div>';
+  el.innerHTML=h;
+}
+
+function renderProg(){
+  const el=$('#prog');
+  const days=Object.keys(docs).filter(k=>/^\d{4}-/.test(k)).sort();
+  let h='<h2>Test</h2><div class="tests">';
+  for(const t of P.tests){
+    const v=days.map(k=>({k,x:parseFloat(String((docs[k].vals||{})[t.id]||'').replace(',','.'))})).filter(o=>!isNaN(o.x));
+    h+='<div class="tr"><h3>'+esc(t.n)+'</h3>';
+    if(!v.length){h+='<p class="nt">Nessun valore ancora: si segna nei giorni di test.</p></div>';continue}
+    const f=v[0],l=v[v.length-1],dlt=l.x-f.x,good=t.up?dlt>0:dlt<0;
+    h+='<div class="tv"><span>Ultimo <b>'+esc(l.x+' '+t.u)+'</b> ('+shortDate(l.k)+')</span>';
+    if(v.length>1)h+='<span>Primo '+esc(f.x+' '+t.u)+' ('+shortDate(f.k)+')</span><span class="'+(dlt===0?'':good?'up':'down')+'">'+(dlt>0?'+':'')+esc((Math.round(dlt*100)/100)+' '+t.u)+'</span>';
+    h+='</div></div>';
+  }
+  h+='</div><h2 style="margin-top:28px">Giornate completate</h2><div class="bars">';
+  const m0=monday(ymd(new Date()));
+  for(let w=7;w>=0;w--){
+    const m=add(m0,-7*w);let n=0,planned=0;
+    for(let i=0;i<7;i++){const d=add(m,i),p=plan(d);if(p&&p.sess.some(s=>s.it&&s.it.length))planned++;const doc=getDoc(d);if(doc&&doc.done)n++}
+    const pct=planned?Math.min(100,n/planned*100):0;
+    h+='<div class="br"><span>'+shortDate(m)+'</span><span class="bg"><i style="width:'+pct.toFixed(0)+'%"></i></span><span>'+n+'/'+planned+'</span></div>';
+  }
+  h+='</div><p class="nt" style="margin-top:8px">Settimane dal lunedì; contano i giorni con una seduta prevista.</p>';
+  el.innerHTML=h;
+}
+
+function fillSet(){
+  const c=lsGet(CK,{})||{};
+  $('#gh-owner').value=c.owner||'';$('#gh-repo').value=c.repo||'';$('#gh-branch').value=c.branch||'';$('#gh-path').value=c.path||'';$('#gh-token').value=c.token||'';
+}
+function refresh(){
+  const f=document.activeElement&&document.activeElement.closest&&document.activeElement.closest('#day input,#day textarea');
+  if(view==='prog')renderProg();else if(view==='day'&&!f)renderDay();else header();
+}
+function show(v){
+  view=v;
+  for(const x of ['day','prog','set'])$('#'+x).hidden=v!==x;
+  $('#t-day').classList.toggle('on',v==='day');$('#t-prog').classList.toggle('on',v==='prog');$('#t-set').classList.toggle('on',v==='set');
+  if(v==='prog')renderProg();else if(v==='set'){fillSet();header()}else renderDay();
+}
+function go(d){cur=d;if(view!=='day')show('day');else renderDay();window.scrollTo({top:0})}
+
+document.addEventListener('click',e=>{
+  const b=e.target.closest('button');if(!b)return;
+  if(b.dataset.go){go(b.dataset.go);return}
+  if(b.id==='prev'){go(add(cur,-1));return}
+  if(b.id==='next'){go(add(cur,1));return}
+  if(b.id==='t-day'){show('day');return}
+  if(b.id==='t-prog'){show('prog');return}
+  if(b.id==='t-set'){show('set');return}
+  if(b.id==='t-today'){go(ymd(new Date()));return}
+  if(b.id==='sync'){sync(true);return}
+  if(b.id==='gh-forget'){const c=lsGet(CK,{})||{};delete c.token;lsSet(CK,c);$('#gh-token').value='';$('#gh-out').textContent='Token cancellato da questo browser.';return}
+  if(b.id==='exp'){
+    const blob=new Blob([JSON.stringify({version:1,docs},null,1)],{type:'application/json'});
+    const a=document.createElement('a');a.href=URL.createObjectURL(blob);a.download='diario-allenamento-'+ymd(new Date())+'.json';document.body.appendChild(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(a.href),5000);
+    $('#bk-out').textContent='Backup scaricato.';return;
+  }
+  if(b.dataset.match){const k=weekKey(cur);const w=edit(k,()=>({type:'week',key:k,match:'none'}));w.match=b.dataset.match;save(k);renderDay();return}
+  if(b.id==='done'){const d=edit(cur,()=>blank(cur));d.done=!d.done;save(cur);b.classList.toggle('on',d.done);b.setAttribute('aria-pressed',d.done);b.textContent=d.done?'Giornata completata ✓':'Segna la giornata come completata';header();if(d.done&&ghCfg())sync(true);return}
+  if(b.dataset.f==='ok'){
+    const d=edit(cur,()=>blank(cur));const id=b.dataset.ex,i=+b.dataset.i;
+    const a=d.sets[id]=d.sets[id]||[];
+    for(let j=0;j<=i;j++)if(!a[j])a[j]={};
+    a[i].ok=!a[i].ok;
+    b.classList.toggle('on',a[i].ok);b.setAttribute('aria-pressed',a[i].ok);save(cur);
+  }
+});
+document.addEventListener('input',e=>{
+  const t=e.target;
+  if(t.id==='note'){edit(cur,()=>blank(cur)).note=t.value;save(cur);return}
+  const f=t.dataset&&t.dataset.f;if(!f)return;
+  const d=edit(cur,()=>blank(cur));const id=t.dataset.ex;
+  if(f==='val'){d.vals[id]=t.value;save(cur);return}
+  const i=+t.dataset.i;const a=d.sets[id]=d.sets[id]||[];
+  for(let j=0;j<=i;j++)if(!a[j])a[j]={};
+  a[i][f]=t.value;save(cur);
+});
+document.addEventListener('keydown',e=>{
+  if(view!=='day'||e.target.closest('input,textarea'))return;
+  if(e.key==='ArrowLeft')go(add(cur,-1));
+  if(e.key==='ArrowRight')go(add(cur,1));
+});
+$('#setform').addEventListener('submit',async e=>{
+  e.preventDefault();
+  const c={owner:$('#gh-owner').value.trim(),repo:$('#gh-repo').value.trim()||'allenamento-dati',branch:$('#gh-branch').value.trim()||'main',path:$('#gh-path').value.trim()||'log.json',token:$('#gh-token').value.trim()};
+  lsSet(CK,c);
+  if(!c.owner||!c.token){$('#gh-out').textContent='Servono almeno utente e token.';return}
+  $('#gh-out').textContent='Provo la connessione…';
+  const ok=await sync(true);
+  $('#gh-out').textContent=ok?'Connesso: i dati sono salvati su GitHub.':'Connessione non riuscita: '+$('#st').textContent.replace(/^GitHub: /,'');
+});
+$('#imp').addEventListener('change',async e=>{
+  const f=e.target.files&&e.target.files[0];if(!f)return;
+  try{
+    const j=JSON.parse(await f.text());
+    if(!j||typeof j.docs!=='object')throw new Error();
+    const n=Object.keys(j.docs).length;
+    merge(j);setDirty(true);refresh();
+    $('#bk-out').textContent='Backup importato ('+n+' giorni). Premi "Salva su GitHub" per caricarlo.';
+  }catch(err){$('#bk-out').textContent='File non valido.'}
+  e.target.value='';
+});
+document.addEventListener('visibilitychange',()=>{if(document.visibilityState==='visible'&&ghCfg()&&!dirty)sync(false)});
+
+async function start(){
+  docs=lsGet(LK,{})||{};
+  setDirty(!!lsGet(DK,false));
+  try{const r=await fetch('program.json',{cache:'no-cache'});P=await r.json()}catch(e){$('#day').innerHTML='<p class="msg">Non riesco a caricare program.json. Se hai aperto il file dal telefono, usa il link di GitHub Pages.</p>';setSt('Errore');return}
+  setSt(ghCfg()?'Pronto':'Solo su questo browser');
+  renderDay();
+  if(ghCfg())sync(false);
+}
+start();
+}
+</script>
+</body>
+</html>

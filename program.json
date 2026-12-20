@@ -1,0 +1,226 @@
+{
+  "version": 1,
+  "doc": "https://claude.ai/artifact/6rhcGHp95sPH7CemL7iTuT",
+  "phases": [
+    {"id": "hol", "n": "Vacanze di Natale", "f": "Tecnica e campetto", "a": "2026-12-21", "b": "2027-01-03", "mode": "tecnica", "tec": 3, "map": {"A": "b1A", "B": "b1B"}, "skip": {"pogo": "2026-12-28", "iso": "2099-01-01"},
+      "days": {"2026-12-21": ["squadra"], "2026-12-22": ["A"], "2026-12-23": ["mobilita"], "2026-12-24": ["snow"], "2026-12-25": ["riposo"], "2026-12-26": ["B"], "2026-12-27": ["riposo"], "2026-12-28": ["A"], "2026-12-29": ["campetto"], "2026-12-30": ["B"], "2026-12-31": ["mobprev"], "2027-01-01": ["riposo"], "2027-01-02": ["campetto"], "2027-01-03": ["riposo"]}},
+    {"id": "avvio", "n": "Avvio", "f": "Tecnica e test", "a": "2027-01-04", "b": "2027-01-10", "sch": "season", "mode": "tecnica", "tec": 2, "match": 1, "map": {"A": "b1A", "B": "b1B"}, "days": {"2027-01-09": ["test"]}},
+    {"id": "b1", "n": "Blocco 1", "f": "Base di forza", "a": "2027-01-11", "b": "2027-02-07", "sch": "season", "blk": 1, "match": 1, "map": {"A": "b1A", "B": "b1B", "sprint": "spr1"}},
+    {"id": "b2", "n": "Blocco 2", "f": "Forza massima", "a": "2027-02-08", "b": "2027-03-07", "sch": "season", "blk": 1, "match": 1, "map": {"A": "b2A", "B": "b2B", "sprint": "spr2"}},
+    {"id": "b3", "n": "Blocco 3", "f": "Potenza e finale di campionato", "a": "2027-03-08", "b": "2027-04-04", "sch": "season", "blk": 1, "match": 1, "map": {"A": "b3A", "B": "b3B", "sprint": "spr3"}},
+    {"id": "tr", "n": "Transizione", "f": "Scarico attivo dopo il campionato", "a": "2027-04-05", "b": "2027-04-18", "sch": "trans"},
+    {"id": "b4", "n": "Blocco 4", "f": "Massa e forza", "a": "2027-04-19", "b": "2027-05-16", "sch": "off", "blk": 1, "mode": "volume", "map": {"A": "b1A", "B": "b1B", "C": "upper", "sprint": "spr1"}},
+    {"id": "b5", "n": "Blocco 5", "f": "Forza massima", "a": "2027-05-17", "b": "2027-06-13", "sch": "off", "blk": 1, "map": {"A": "b2A", "B": "b2B", "C": "plyolanci", "sprint": "spr2"}},
+    {"id": "b6", "n": "Blocco 6", "f": "Potenza", "a": "2027-06-14", "b": "2027-07-11", "sch": "off", "blk": 1, "map": {"A": "b3A", "B": "b3B", "C": "campetto", "sprint": "spr3"}},
+    {"id": "est", "n": "Estate", "f": "Mantenimento e beach volley", "a": "2027-07-12", "b": "2027-08-22", "sch": "summer", "map": {"M": "maint"}},
+    {"id": "pre", "n": "Pre-stagione", "f": "Forza e potenza", "a": "2027-08-23", "b": "2027-09-19", "sch": "season", "blk": 1, "map": {"A": "b3A", "B": "b3B", "sprint": "spr3"}}
+  ],
+  "sch": {
+    "season": {"1": ["squadra"], "2": ["sprint", "A"], "3": ["squadra"], "4": ["mobilita"], "5": ["squadra"], "6": ["B"], "0": ["riposo"]},
+    "off": {"1": ["A"], "2": ["sprint", "mobilita"], "3": ["C"], "4": ["riposo"], "5": ["B"], "6": ["sprint", "beach"], "0": ["riposo"]},
+    "summer": {"1": ["libero"], "2": ["M"], "3": ["libero"], "4": ["libero"], "5": ["libero"], "6": ["M", "beach"], "0": ["riposo"]},
+    "trans": {"1": ["pausa"], "2": ["pausa"], "3": ["pausa"], "4": ["pausa"], "5": ["pausa"], "6": ["pausa"], "0": ["riposo"]}
+  },
+  "tests": [
+    {"id": "t-reach", "n": "Altezza in piedi a braccio teso", "u": "cm", "up": 1},
+    {"id": "t-cmj", "n": "Salto da fermo (CMJ)", "u": "cm", "up": 1},
+    {"id": "t-block", "n": "Salto a muro", "u": "cm", "up": 1},
+    {"id": "t-spike", "n": "Salto con rincorsa", "u": "cm", "up": 1},
+    {"id": "t-movedx", "n": "Spostamento a muro, destra", "u": "s", "up": 0},
+    {"id": "t-movesx", "n": "Spostamento a muro, sinistra", "u": "s", "up": 0},
+    {"id": "t-mb", "n": "Lancio palla medica 2 kg da seduto", "u": "m", "up": 1},
+    {"id": "t-squat", "n": "Squat, 3 ripetizioni a RPE 9", "u": "kg", "up": 1}
+  ],
+  "sessions": {
+    "riposo": {"n": "Riposo", "sh": "Riposo", "d": "Riposo completo. Al massimo una camminata."},
+    "libero": {"n": "Giorno libero", "sh": "Libero", "d": "Nessuna seduta prevista: beach volley, bici o riposo."},
+    "pausa": {"n": "Pausa attiva", "sh": "Pausa", "d": "Niente palestra strutturata: sport diversi, beach volley leggero, mobilità. Fai la prevenzione della spalla 2-3 volte a settimana."},
+    "snow": {"n": "Snowboard", "sh": "Snowboard", "d": "Conta come seduta per le gambe. Domani riposo."},
+    "beach": {"n": "Beach volley o campetto", "sh": "Beach", "d": "Libero: salti e spostamenti sulla sabbia, con atterraggi più morbidi."},
+    "mobilita": {"n": "Mobilità", "sh": "Mobilità", "d": "Riposo, oppure 15-20 minuti leggeri.", "it": [
+      {"id": "mob-cav", "n": "Mobilità caviglia, ginocchio al muro", "s": 2, "r": "10 per lato", "t": "c"},
+      {"id": "mob-anche", "n": "90/90 seduto per le anche", "s": 2, "r": "5 per lato", "t": "c"},
+      {"id": "openbook", "n": "Rotazione del torace a libro", "s": 2, "r": "8 per lato", "t": "c"}
+    ]},
+    "mobprev": {"n": "Mobilità e prevenzione spalla", "sh": "Mobilità", "d": "20 minuti leggeri.", "it": [
+      {"id": "mob-cav", "n": "Mobilità caviglia, ginocchio al muro", "s": 2, "r": "10 per lato", "t": "c"},
+      {"id": "mob-anche", "n": "90/90 seduto per le anche", "s": 2, "r": "5 per lato", "t": "c"},
+      {"id": "sleeper", "n": "Sleeper stretch, braccio che attacca", "s": 3, "r": "30 s", "t": "c"},
+      {"id": "er90", "n": "Rotazioni esterne con elastico, braccio alzato", "s": 3, "r": "10-15", "t": "c"},
+      {"id": "yband", "n": "Y con elastico", "s": 3, "r": "10", "t": "c"},
+      {"id": "openbook", "n": "Rotazione del torace a libro", "s": 2, "r": "8 per lato", "t": "c"},
+      {"id": "plankreach", "n": "Plank con allungamento del braccio", "s": 3, "r": "8", "t": "c"}
+    ]},
+    "squadra": {"n": "Allenamento di squadra", "sh": "Squadra", "d": "Prima della squadra, 10 minuti di prevenzione per la spalla.", "it": [
+      {"id": "sleeper", "n": "Sleeper stretch, braccio che attacca", "s": 3, "r": "30 s", "t": "c"},
+      {"id": "er90", "n": "Rotazioni esterne con elastico, braccio alzato", "s": 3, "r": "10-15", "t": "c"},
+      {"id": "yband", "n": "Y con elastico", "s": 3, "r": "10", "t": "c"},
+      {"id": "openbook", "n": "Rotazione del torace a libro", "s": 2, "r": "8 per lato", "t": "c"},
+      {"id": "plankreach", "n": "Plank con allungamento del braccio", "s": 3, "r": "8", "t": "c"},
+      {"id": "team", "n": "Allenamento di squadra", "s": 1, "r": "fatto", "t": "c"}
+    ]},
+    "spr1": {"n": "Scatti in salita", "sh": "Scatti", "d": "Pausa pranzo o prima della palestra. Salita del 5-10%, ritorno camminando (1,5-2 min).", "it": [
+      {"id": "spr-risc", "n": "Riscaldamento + 2-3 allunghi progressivi", "s": 1, "r": "10 min (15 se di mattina presto)", "t": "c"},
+      {"id": "spr-hill", "n": "Scatto in salita", "s": 6, "r": "15 m", "i": "90%", "rest": "1,5-2 min", "t": "s"}
+    ]},
+    "spr2": {"n": "Scatti in salita", "sh": "Scatti", "d": "Pausa pranzo o prima della palestra. Salita del 5-10%, ritorno camminando (1,5-2 min).", "it": [
+      {"id": "spr-risc", "n": "Riscaldamento + 2-3 allunghi progressivi", "s": 1, "r": "10 min (15 se di mattina presto)", "t": "c"},
+      {"id": "spr-hill", "n": "Scatto in salita", "s": 8, "r": "15 m", "i": "massimo", "rest": "1,5-2 min", "t": "s"}
+    ]},
+    "spr3": {"n": "Scatti in salita", "sh": "Scatti", "d": "Pausa pranzo o prima della palestra. Salita del 5-10%, ritorno camminando (1,5-2 min).", "it": [
+      {"id": "spr-risc", "n": "Riscaldamento + 2-3 allunghi progressivi", "s": 1, "r": "10 min (15 se di mattina presto)", "t": "c"},
+      {"id": "spr-hill", "n": "Scatto in salita", "s": 6, "r": "20 m", "i": "massimo", "rest": "1,5-2 min", "t": "s"},
+      {"id": "spr-flat", "n": "Scatto in piano", "s": 4, "r": "10 m", "i": "massimo", "rest": "1,5-2 min", "t": "s"}
+    ]},
+    "test": {"n": "Test", "sh": "Test", "d": "Riposato, con lo stesso riscaldamento ogni volta. Segna il migliore di 3 tentativi.", "it": [
+      {"id": "t-reach", "n": "Altezza in piedi a braccio teso", "t": "v", "u": "cm", "s": 1},
+      {"id": "t-cmj", "n": "Salto da fermo (CMJ)", "t": "v", "u": "cm", "s": 1, "note": "Con l'app o con il segno a muro"},
+      {"id": "t-block", "n": "Salto a muro", "t": "v", "u": "cm", "s": 1, "note": "Altezza toccata, sotto rete"},
+      {"id": "t-spike", "n": "Salto con rincorsa", "t": "v", "u": "cm", "s": 1, "note": "Altezza toccata"},
+      {"id": "t-movedx", "n": "Spostamento a muro, destra", "t": "v", "u": "s", "s": 1, "note": "3 m fino alle mani sopra la rete, dal video"},
+      {"id": "t-movesx", "n": "Spostamento a muro, sinistra", "t": "v", "u": "s", "s": 1},
+      {"id": "t-mb", "n": "Lancio palla medica 2 kg da seduto", "t": "v", "u": "m", "s": 1},
+      {"id": "t-squat", "n": "Squat, 3 ripetizioni a RPE 9", "t": "v", "u": "kg", "s": 1, "note": "Solo nella settimana 3 di un blocco di forza: altrimenti lascia vuoto"}
+    ]},
+    "campetto": {"n": "Campetto", "sh": "Campetto", "d": "Se piove o il fondo è bagnato: corpo libero a casa, oppure solo rincorse lente e schiacciate al muro. Circa 25 salti in tutto.", "it": [
+      {"id": "camp-risc", "n": "Riscaldamento + prevenzione spalla", "s": 1, "r": "10 min", "t": "c"},
+      {"id": "snap", "n": "Atterraggi da fermo (snap down e stop)", "s": 3, "r": "5", "i": "tecnica", "t": "p", "note": "Ginocchia in linea con le punte"},
+      {"id": "camp-start", "n": "Partenze su segnale da posizione di muro, 5 m", "s": 6, "r": "1", "i": "massimo", "t": "s", "note": "Alterna i lati"},
+      {"id": "camp-move", "n": "Spostamento a muro senza salto, accostato e incrociato", "s": 4, "r": "per lato e tecnica", "i": "80%", "t": "c", "note": "Fermati nella posizione di stacco"},
+      {"id": "camp-movej", "n": "Spostamento a muro con salto", "s": 2, "r": "per lato", "i": "90%", "t": "p"},
+      {"id": "camp-appr", "n": "Rincorsa d'attacco con salto", "s": 2, "r": "4", "i": "70-80%", "t": "p", "note": "Ritmo degli ultimi due passi e slancio delle braccia"},
+      {"id": "camp-wall", "n": "Schiacciate contro il muro col pallone", "s": 3, "r": "10", "i": "60-70%", "t": "c"},
+      {"id": "camp-mob", "n": "Mobilità anche, caviglie e torace", "s": 1, "r": "5 min", "t": "c"}
+    ]},
+    "corpolibero": {"n": "Corpo libero a casa", "sh": "Corpo libero", "d": "3 giri di circuito, 60 s di pausa tra un esercizio e l'altro.", "it": [
+      {"id": "cl-bulg", "n": "Affondo bulgaro, piede dietro su una sedia", "s": 3, "r": "10 per gamba", "t": "c"},
+      {"id": "cl-rdl", "n": "Stacco rumeno su una gamba", "s": 3, "r": "8 per gamba", "t": "c"},
+      {"id": "cl-wall", "n": "Squat isometrico a muro", "s": 3, "r": "40 s", "t": "c"},
+      {"id": "cl-calf", "n": "Calf raise su un gradino, una gamba", "s": 3, "r": "12 per gamba", "t": "c"},
+      {"id": "cl-push", "n": "Piegamenti", "s": 3, "r": "10-15", "t": "c"},
+      {"id": "cl-row", "n": "Rematore sotto un tavolo robusto", "s": 3, "r": "8-10", "t": "c"},
+      {"id": "cl-band", "n": "Rotazioni esterne + Y con elastico", "s": 3, "r": "12 ciascuno", "t": "c"},
+      {"id": "cl-side", "n": "Plank laterale", "s": 3, "r": "30 s per lato", "t": "c"}
+    ]},
+    "b1A": {"n": "Palestra A – forza", "sh": "Palestra A", "k": "A", "d": "Pesante ma corta: 2-3 ripetizioni di margine, mai a cedimento.", "it": [
+      {"id": "risc", "n": "Riscaldamento", "s": 1, "r": "10-12 min", "t": "c", "note": "Cyclette o skip, mobilità caviglie e anche, ponte glutei, aperture con elastico"},
+      {"id": "iso", "n": "Tirata isometrica a metà coscia", "s": 4, "r": "5 s", "i": "massimo", "rest": "2 min", "t": "a", "note": "Bilanciere sotto i fermi del rack. Prime 2 settimane all'80%"},
+      {"id": "squat", "n": "Squat con bilanciere", "s": 4, "r": "6", "i": "RPE 7", "rest": "2:30 min", "t": "ml", "kg": 1, "note": "Almeno cosce parallele, risali veloce"},
+      {"id": "rdl", "n": "Stacco rumeno", "s": 3, "r": "8", "i": "RPE 7", "rest": "2 min", "t": "l", "kg": 1},
+      {"id": "bulg", "n": "Affondo bulgaro", "s": 3, "r": "8 per gamba", "i": "RPE 7", "rest": "90 s", "t": "l", "kg": 1},
+      {"id": "pull", "n": "Trazioni alla sbarra (o lat machine)", "s": 3, "r": "6-8", "i": "RPE 7-8", "rest": "90 s", "g": "1", "kg": 1, "note": "Zavorra in kg, 0 se a corpo libero"},
+      {"id": "dbpress", "n": "Panca con manubri", "s": 3, "r": "8", "i": "RPE 7-8", "rest": "90 s", "g": "1", "kg": 1},
+      {"id": "calf", "n": "Calf raise in piedi, lento", "s": 3, "r": "12", "i": "RPE 8", "rest": "60 s", "kg": 1, "note": "3 secondi in discesa"},
+      {"id": "pallof", "n": "Pallof press al cavo", "s": 3, "r": "10 per lato", "rest": "45 s", "t": "c"},
+      {"id": "curl", "n": "Curl con manubri", "s": 3, "r": "10-12", "i": "RPE 8", "rest": "60 s", "t": "x", "g": "2", "kg": 1},
+      {"id": "tric", "n": "Estensioni tricipiti sopra la testa", "s": 3, "r": "10-12", "i": "RPE 8", "rest": "60 s", "t": "x", "g": "2", "kg": 1}
+    ]},
+    "b1B": {"n": "Palestra B – potenza", "sh": "Palestra B", "k": "B", "d": "Prima i salti e i lanci da freschi, poi la forza.", "it": [
+      {"id": "risc", "n": "Riscaldamento", "s": 1, "r": "10-12 min", "t": "c", "note": "Con 2-3 salti progressivi prima della parte esplosiva"},
+      {"id": "snap", "n": "Atterraggi da fermo (snap down e stop)", "s": 3, "r": "5", "i": "tecnica", "rest": "60 s", "t": "p", "note": "Atterraggio silenzioso, ginocchia in linea con le punte"},
+      {"id": "box", "n": "Salto sul box", "s": 4, "r": "4", "i": "massimo", "rest": "90 s", "t": "p", "note": "Scendi camminando"},
+      {"id": "pogo", "n": "Saltelli a caviglie rigide (pogo)", "s": 3, "r": "10", "i": "veloce", "rest": "60 s", "t": "p"},
+      {"id": "mbover", "n": "Lancio palla medica sopra la testa al muro", "s": 3, "r": "6", "i": "massimo", "rest": "60 s", "kg": 1, "note": "2 kg, a due mani"},
+      {"id": "mbrot", "n": "Lancio rotatorio palla medica", "s": 3, "r": "6 per lato", "i": "massimo", "rest": "60 s", "kg": 1, "note": "3 kg, la forza parte dalle anche"},
+      {"id": "dl", "n": "Stacco da terra con bilanciere", "s": 4, "r": "5", "i": "RPE 7", "rest": "2:30 min", "t": "ml", "kg": 1, "note": "Schiena neutra, bilanciere vicino alle gambe"},
+      {"id": "stepdown", "n": "Step-down eccentrico dal gradino", "s": 3, "r": "8 per gamba", "i": "lento", "rest": "60 s", "t": "l", "note": "4 secondi in discesa"},
+      {"id": "landmine", "n": "Landmine press a un braccio", "s": 3, "r": "8 per braccio", "i": "RPE 7", "rest": "90 s", "g": "1", "kg": 1},
+      {"id": "row", "n": "Rematore con bilanciere", "s": 3, "r": "8", "i": "RPE 7", "rest": "90 s", "g": "1", "kg": 1},
+      {"id": "er", "n": "Rotazioni esterne al cavo", "s": 3, "r": "12", "i": "leggero", "rest": "45 s", "g": "2", "kg": 1},
+      {"id": "yraise", "n": "Y su panca inclinata", "s": 3, "r": "12", "i": "leggero", "rest": "45 s", "g": "2", "kg": 1},
+      {"id": "deadbug", "n": "Dead bug", "s": 3, "r": "8", "rest": "45 s", "g": "3", "t": "c"},
+      {"id": "sideplank", "n": "Plank laterale", "s": 3, "r": "30 s per lato", "rest": "45 s", "g": "3", "t": "c"},
+      {"id": "lateral", "n": "Alzate laterali al cavo", "s": 3, "r": "12-15", "i": "RPE 8", "rest": "60 s", "t": "x", "g": "4", "kg": 1},
+      {"id": "hammer", "n": "Curl a martello", "s": 3, "r": "12-15", "i": "RPE 8", "rest": "60 s", "t": "x", "g": "4", "kg": 1}
+    ]},
+    "b2A": {"n": "Palestra A – forza massima", "sh": "Palestra A", "k": "A", "d": "Ripetizioni basse, carichi alti, 2 ripetizioni di margine.", "it": [
+      {"id": "risc", "n": "Riscaldamento", "s": 1, "r": "10-12 min", "t": "c"},
+      {"id": "iso", "n": "Tirata isometrica a metà coscia", "s": 4, "r": "5 s", "i": "massimo", "rest": "2 min", "t": "a"},
+      {"id": "squat", "n": "Squat con bilanciere", "s": 5, "r": "4", "i": "RPE 8", "rest": "3 min", "t": "ml", "kg": 1, "note": "Settimana 3: 5 × 3, più pesante"},
+      {"id": "rdl", "n": "Stacco rumeno", "s": 4, "r": "5", "i": "RPE 7-8", "rest": "2:30 min", "t": "l", "kg": 1},
+      {"id": "bulg", "n": "Affondo bulgaro con manubri", "s": 3, "r": "6 per gamba", "i": "RPE 8", "rest": "2 min", "t": "l", "kg": 1},
+      {"id": "wpull", "n": "Trazioni zavorrate", "s": 4, "r": "5", "i": "RPE 8", "rest": "2 min", "kg": 1},
+      {"id": "bench", "n": "Panca piana", "s": 4, "r": "5", "i": "RPE 8", "rest": "2 min", "kg": 1},
+      {"id": "pullover", "n": "Pullover con manubrio", "s": 3, "r": "10", "i": "RPE 7", "rest": "60 s", "kg": 1},
+      {"id": "calf", "n": "Calf raise in piedi, lento", "s": 3, "r": "10", "i": "RPE 8", "rest": "60 s", "kg": 1},
+      {"id": "curl", "n": "Curl con manubri", "s": 3, "r": "10-12", "i": "RPE 8", "rest": "60 s", "t": "x", "g": "2", "kg": 1},
+      {"id": "tric", "n": "Estensioni tricipiti sopra la testa", "s": 3, "r": "10-12", "i": "RPE 8", "rest": "60 s", "t": "x", "g": "2", "kg": 1}
+    ]},
+    "b2B": {"n": "Palestra B – potenza", "sh": "Palestra B", "k": "B", "d": "Salti e lanci al massimo, poi forza.", "it": [
+      {"id": "risc", "n": "Riscaldamento", "s": 1, "r": "10-12 min", "t": "c"},
+      {"id": "cmj", "n": "Salto verticale da fermo con braccia", "s": 4, "r": "4", "i": "massimo", "rest": "90 s", "t": "p", "note": "Tocca un riferimento in alto"},
+      {"id": "hurdle", "n": "Salti a ostacoli bassi, in serie", "s": 3, "r": "5", "i": "contatti brevi", "rest": "90 s", "t": "p"},
+      {"id": "latbound", "n": "Balzi laterali su una gamba, con stop", "s": 3, "r": "5 per lato", "i": "controllo", "rest": "60 s", "t": "p"},
+      {"id": "mbover", "n": "Lancio palla medica sopra la testa", "s": 4, "r": "5", "i": "massimo", "rest": "60 s", "kg": 1, "note": "3 kg"},
+      {"id": "mbchest", "n": "Lancio palla medica dal petto", "s": 3, "r": "6", "i": "massimo", "rest": "60 s", "kg": 1},
+      {"id": "dl", "n": "Stacco da terra con bilanciere", "s": 4, "r": "4", "i": "RPE 8", "rest": "3 min", "t": "ml", "kg": 1},
+      {"id": "spanish", "n": "Squat isometrico con elastico (spanish squat)", "s": 4, "r": "40 s", "i": "intenso", "rest": "60 s", "t": "l"},
+      {"id": "landmine", "n": "Landmine press a un braccio", "s": 4, "r": "6 per braccio", "i": "RPE 8", "rest": "90 s", "g": "1", "kg": 1},
+      {"id": "row", "n": "Rematore con bilanciere", "s": 4, "r": "6", "i": "RPE 8", "rest": "90 s", "g": "1", "kg": 1},
+      {"id": "er", "n": "Rotazioni esterne a 90° al cavo", "s": 3, "r": "12", "i": "leggero", "rest": "45 s", "g": "2", "kg": 1},
+      {"id": "yraise", "n": "Y su panca inclinata", "s": 3, "r": "12", "i": "leggero", "rest": "45 s", "g": "2", "kg": 1},
+      {"id": "pallof", "n": "Pallof press al cavo", "s": 3, "r": "10 per lato", "rest": "45 s", "g": "3", "t": "c"},
+      {"id": "sideplank", "n": "Plank laterale", "s": 3, "r": "30 s per lato", "rest": "45 s", "g": "3", "t": "c"},
+      {"id": "lateral", "n": "Alzate laterali al cavo", "s": 3, "r": "12-15", "i": "RPE 8", "rest": "60 s", "t": "x", "g": "4", "kg": 1},
+      {"id": "hammer", "n": "Curl a martello", "s": 3, "r": "12-15", "i": "RPE 8", "rest": "60 s", "t": "x", "g": "4", "kg": 1}
+    ]},
+    "b3A": {"n": "Palestra A – potenza", "sh": "Palestra A", "k": "A", "d": "Pesante + salto: ogni ripetizione alla massima velocità.", "it": [
+      {"id": "risc", "n": "Riscaldamento", "s": 1, "r": "10-12 min", "t": "c"},
+      {"id": "iso", "n": "Tirata isometrica a metà coscia", "s": 4, "r": "5 s", "i": "massimo", "rest": "2 min", "t": "a"},
+      {"id": "contrast", "n": "Squat pesante, poi subito 3 salti verticali", "s": 4, "r": "3 squat + 3 salti", "i": "RPE 8", "rest": "3 min", "t": "ml", "kg": 1},
+      {"id": "jsquat", "n": "Jump squat con bilanciere leggero", "s": 4, "r": "4", "i": "20-30% del massimale", "rest": "2 min", "t": "lp", "kg": 1, "note": "Atterra morbido"},
+      {"id": "rdl", "n": "Stacco rumeno", "s": 3, "r": "5", "i": "RPE 7", "rest": "2 min", "t": "l", "kg": 1},
+      {"id": "wpull", "n": "Trazioni zavorrate", "s": 3, "r": "4", "i": "RPE 8", "rest": "2 min", "g": "1", "kg": 1},
+      {"id": "bench", "n": "Panca piana", "s": 3, "r": "4", "i": "RPE 8", "rest": "2 min", "g": "1", "kg": 1},
+      {"id": "mbchest", "n": "Lancio palla medica dal petto, da sdraiato verso l'alto", "s": 4, "r": "5", "i": "massimo", "rest": "90 s", "kg": 1},
+      {"id": "curl", "n": "Curl con manubri", "s": 3, "r": "10-12", "i": "RPE 8", "rest": "60 s", "t": "x", "g": "2", "kg": 1},
+      {"id": "tric", "n": "Estensioni tricipiti sopra la testa", "s": 3, "r": "10-12", "i": "RPE 8", "rest": "60 s", "t": "x", "g": "2", "kg": 1}
+    ]},
+    "b3B": {"n": "Palestra B – muro e attacco", "sh": "Palestra B", "k": "B", "d": "Tutto al 100%, recupero completo tra le serie.", "it": [
+      {"id": "risc", "n": "Riscaldamento", "s": 1, "r": "10-12 min", "t": "c"},
+      {"id": "firststep", "n": "Primo passo a muro su segnale", "s": 6, "r": "2 per lato", "i": "massimo", "rest": "45 s", "t": "s", "note": "Un compagno indica la direzione all'ultimo"},
+      {"id": "blockmove", "n": "Spostamento a muro + salto, accostato e incrociato", "s": 3, "r": "3 per lato e tecnica", "i": "massimo", "rest": "90 s", "t": "p", "note": "3 m, mani alte verso un riferimento"},
+      {"id": "approach", "n": "Salto con rincorsa d'attacco", "s": 3, "r": "3", "i": "massimo", "rest": "2 min", "t": "p"},
+      {"id": "drop", "n": "Drop jump da 30-40 cm", "s": 3, "r": "4", "i": "contatto brevissimo", "rest": "2 min", "t": "p", "note": "Solo se il ginocchio è senza dolore"},
+      {"id": "mbover", "n": "Lancio palla medica sopra la testa, in piedi", "s": 3, "r": "5", "i": "massimo", "rest": "60 s", "kg": 1, "note": "2 kg"},
+      {"id": "mbknee", "n": "Lancio palla medica sopra la testa, in ginocchio", "s": 3, "r": "5", "i": "massimo", "rest": "60 s", "kg": 1, "note": "1 kg"},
+      {"id": "mbrot", "n": "Lancio rotatorio palla medica", "s": 3, "r": "5 per lato", "i": "massimo", "rest": "60 s", "kg": 1, "note": "3 kg"},
+      {"id": "dbjump", "n": "Salto con manubri leggeri ai lati", "s": 3, "r": "4", "i": "massima velocità", "rest": "2 min", "t": "lp", "kg": 1, "note": "8-12 kg per mano"},
+      {"id": "stepdown", "n": "Step-down eccentrico dal gradino", "s": 2, "r": "8 per gamba", "i": "lento", "rest": "60 s", "t": "l"},
+      {"id": "shoulder", "n": "Rotazioni esterne + Y + plank laterale", "s": 3, "r": "12 / 12 / 30 s", "i": "leggero", "rest": "45 s", "t": "c"},
+      {"id": "lateral", "n": "Alzate laterali al cavo", "s": 3, "r": "12-15", "i": "RPE 8", "rest": "60 s", "t": "x", "g": "4", "kg": 1},
+      {"id": "hammer", "n": "Curl a martello", "s": 3, "r": "12-15", "i": "RPE 8", "rest": "60 s", "t": "x", "g": "4", "kg": 1}
+    ]},
+    "upper": {"n": "Palestra C – parte superiore e tronco", "sh": "Palestra C", "k": "C", "d": "Seduta per mettere muscolo: 4 × 8-10, RPE 7-8.", "it": [
+      {"id": "risc", "n": "Riscaldamento + prevenzione spalla", "s": 1, "r": "10 min", "t": "c"},
+      {"id": "bench", "n": "Panca piana", "s": 4, "r": "8-10", "i": "RPE 7-8", "rest": "2 min", "g": "1", "kg": 1},
+      {"id": "pull", "n": "Trazioni alla sbarra (o lat machine)", "s": 4, "r": "8-10", "i": "RPE 7-8", "rest": "2 min", "g": "1", "kg": 1},
+      {"id": "landmine", "n": "Landmine press a un braccio", "s": 3, "r": "10 per braccio", "i": "RPE 7-8", "rest": "90 s", "g": "2", "kg": 1},
+      {"id": "dbrow", "n": "Rematore con manubrio", "s": 3, "r": "10", "i": "RPE 7-8", "rest": "90 s", "g": "2", "kg": 1},
+      {"id": "pullover", "n": "Pullover con manubrio", "s": 3, "r": "12", "i": "RPE 7", "rest": "60 s", "kg": 1},
+      {"id": "lateral", "n": "Alzate laterali al cavo", "s": 3, "r": "15", "i": "RPE 8", "rest": "60 s", "g": "3", "kg": 1},
+      {"id": "curl", "n": "Curl con manubri", "s": 3, "r": "12", "i": "RPE 8", "rest": "60 s", "g": "3", "kg": 1},
+      {"id": "tric", "n": "Estensioni tricipiti sopra la testa", "s": 3, "r": "12", "i": "RPE 8", "rest": "60 s", "kg": 1},
+      {"id": "deadbug", "n": "Dead bug", "s": 3, "r": "8", "rest": "45 s", "g": "4", "t": "c"},
+      {"id": "pallof", "n": "Pallof press al cavo", "s": 3, "r": "10 per lato", "rest": "45 s", "g": "4", "t": "c"}
+    ]},
+    "plyolanci": {"n": "Pliometria e lanci", "sh": "Salti e lanci", "k": "C", "d": "Seduta breve e intensa, recupero completo.", "it": [
+      {"id": "risc", "n": "Riscaldamento", "s": 1, "r": "10-12 min", "t": "c"},
+      {"id": "cmj", "n": "Salto verticale da fermo con braccia", "s": 4, "r": "4", "i": "massimo", "rest": "90 s", "t": "p"},
+      {"id": "latbound", "n": "Balzi laterali su una gamba, con stop", "s": 3, "r": "5 per lato", "i": "controllo", "rest": "60 s", "t": "p"},
+      {"id": "approach", "n": "Salto con rincorsa d'attacco", "s": 3, "r": "3", "i": "massimo", "rest": "2 min", "t": "p"},
+      {"id": "mbover", "n": "Lancio palla medica sopra la testa", "s": 4, "r": "5", "i": "massimo", "rest": "60 s", "kg": 1},
+      {"id": "mbrot", "n": "Lancio rotatorio palla medica", "s": 3, "r": "5 per lato", "i": "massimo", "rest": "60 s", "kg": 1},
+      {"id": "mbchest", "n": "Lancio palla medica dal petto", "s": 3, "r": "6", "i": "massimo", "rest": "60 s", "kg": 1},
+      {"id": "shoulder", "n": "Rotazioni esterne + Y", "s": 3, "r": "12 ciascuno", "i": "leggero", "rest": "45 s", "t": "c"}
+    ]},
+    "maint": {"n": "Palestra – mantenimento", "sh": "Palestra", "k": "M", "d": "40 minuti: poche serie pesanti bastano per mantenere la forza.", "it": [
+      {"id": "risc", "n": "Riscaldamento", "s": 1, "r": "10 min", "t": "c"},
+      {"id": "squat", "n": "Squat con bilanciere", "s": 3, "r": "3", "i": "RPE 8", "rest": "3 min", "t": "ml", "kg": 1},
+      {"id": "rdl", "n": "Stacco rumeno", "s": 2, "r": "5", "i": "RPE 7", "rest": "2 min", "t": "l", "kg": 1},
+      {"id": "wpull", "n": "Trazioni zavorrate", "s": 3, "r": "5", "i": "RPE 8", "rest": "2 min", "g": "1", "kg": 1},
+      {"id": "bench", "n": "Panca piana", "s": 3, "r": "5", "i": "RPE 8", "rest": "2 min", "g": "1", "kg": 1},
+      {"id": "shoulder", "n": "Rotazioni esterne + Y", "s": 3, "r": "12 ciascuno", "i": "leggero", "rest": "45 s", "t": "c"}
+    ]}
+  }
+}
