@@ -141,7 +141,7 @@ footer{max-width:880px;margin:0 auto;padding:0 max(16px,4vw) 40px;font-size:14px
   <p class="nt">I dati si salvano sempre in questo browser. Con GitHub li salvi anche nel repository privato, come backup e per usarli da più dispositivi.</p>
   <form class="setf" id="setform" autocomplete="off">
     <label for="gh-owner">Utente GitHub<input id="gh-owner" autocapitalize="off" spellcheck="false"></label>
-    <label for="gh-repo">Repository dei dati (privato)<input id="gh-repo" autocapitalize="off" spellcheck="false" placeholder="allenamento-dati"></label>
+    <label for="gh-repo">Repository dei dati (privato)<input id="gh-repo" autocapitalize="off" spellcheck="false" placeholder="my-training-data"></label>
     <label for="gh-branch">Branch<input id="gh-branch" autocapitalize="off" spellcheck="false" placeholder="main"></label>
     <label for="gh-path">File dei dati<input id="gh-path" autocapitalize="off" spellcheck="false" placeholder="log.json"></label>
     <label for="gh-token">Token fine-grained<input id="gh-token" type="password" autocomplete="off" spellcheck="false"><small>Resta salvato solo in questo browser. Dagli accesso solo al repository dei dati, con permesso "Contents: Read and write".</small></label>
@@ -459,7 +459,7 @@ document.addEventListener('keydown',e=>{
 });
 $('#setform').addEventListener('submit',async e=>{
   e.preventDefault();
-  const c={owner:$('#gh-owner').value.trim(),repo:$('#gh-repo').value.trim()||'allenamento-dati',branch:$('#gh-branch').value.trim()||'main',path:$('#gh-path').value.trim()||'log.json',token:$('#gh-token').value.trim()};
+  const c={owner:$('#gh-owner').value.trim(),repo:$('#gh-repo').value.trim()||'my-training-data',branch:$('#gh-branch').value.trim()||'main',path:$('#gh-path').value.trim()||'log.json',token:$('#gh-token').value.trim()};
   lsSet(CK,c);
   if(!c.owner||!c.token){$('#gh-out').textContent='Servono almeno utente e token.';return}
   $('#gh-out').textContent='Provo la connessione…';
