@@ -152,6 +152,33 @@ footer{max-width:880px;margin:0 auto;padding:0 max(16px,4vw) 40px;font-size:14px
   <div class="btns"><button type="button" id="exp">Scarica backup</button><label class="fb" for="imp">Importa backup<input id="imp" type="file" accept="application/json,.json" hidden></label></div>
   <p class="out" id="bk-out" role="status"></p>
 </main>
+<style>
+body{padding-bottom:96px}
+.tmr{position:fixed;left:0;right:0;bottom:0;z-index:20;background:var(--ink);color:var(--bg);padding:8px max(12px,3vw) calc(8px + env(safe-area-inset-bottom,0px));box-shadow:0 -4px 16px rgba(0,0,0,.18)}
+.tmr .row{display:flex;align-items:center;gap:8px;max-width:880px;margin:0 auto}
+.tml{flex:1;display:grid;line-height:1.1}
+.tml span:first-child{font-size:12px;opacity:.75}
+#tm-t{font-family:"Barlow Condensed",sans-serif;font-weight:700;font-size:34px;font-variant-numeric:tabular-nums}
+.tmr button{min-height:44px;min-width:44px;padding:0 12px;border-radius:12px;border:1px solid rgba(127,127,127,.45);background:transparent;color:inherit;font-weight:600;font-size:15px}
+.tmr #tm-go{background:var(--sun);color:#0c1a2e;border-color:var(--sun);min-width:78px}
+.tmr.cd #tm-t{color:var(--sun)}
+.tmr.end{background:var(--sun);color:#0c1a2e}
+.tmr.end #tm-t{color:#0c1a2e}
+.tps{display:flex;flex-wrap:wrap;gap:6px;max-width:880px;margin:8px auto 0}
+.tps[hidden]{display:none}
+.tps button{min-width:60px}
+</style>
+<div class="tmr" id="tm" role="region" aria-label="Timer">
+  <div class="row">
+    <div class="tml"><span id="tm-mode">Cronometro</span><span id="tm-t" role="timer" aria-live="off">0:00</span></div>
+    <button id="tm-go">Avvia</button>
+    <button id="tm-rst">Azzera</button>
+    <button id="tm-more" aria-expanded="false" aria-controls="tm-ps">Recupero</button>
+  </div>
+  <div class="tps" id="tm-ps" hidden>
+    <button data-rest="45">45 s</button><button data-rest="60">60 s</button><button data-rest="90">90 s</button><button data-rest="120">2 min</button><button data-rest="150">2:30</button><button data-rest="180">3 min</button><button data-add="15">+15 s</button><button data-add="-15">−15 s</button>
+  </div>
+</div>
 <footer>Le schede stanno nel file program.json del repository dell'app.</footer>
 
 <script>
@@ -227,6 +254,62 @@ function save(k){
   clearTimeout(autoT);
   if(ghCfg())autoT=setTimeout(()=>sync(false),120000);
 }
+
+
+// ---------- timer ----------
+const TK='diario-timer';
+let T=lsGet(TK,null)||{mode:'sw',run:false,t0:0,acc:0,end:0,rem:0},tick=null,ac=null,wl=null,endShown=0;
+function fmt(ms,up){const s=Math.max(0,up?Math.ceil(ms/1000):Math.floor(ms/1000));const m=Math.floor(s/60);return m+':'+pad(s%60)}
+function parseRest(r){
+  if(!r)return 0;const m=String(r).match(/(\d+)(?:([:,.])(\d+))?/);if(!m)return 0;
+  if(m[2]===':')return +m[1]*60+ +m[3];
+  const v=parseFloat(m[1]+(m[2]&&m[2]!==':'?'.'+m[3]:''));
+  return Math.round(/min/.test(r)?v*60:v);
+}
+function beep(){
+  try{ac=ac||new (window.AudioContext||window.webkitAudioContext)();const t=ac.currentTime;
+    [0,.25,.5].forEach(d=>{const o=ac.createOscillator(),g=ac.createGain();o.frequency.value=880;g.gain.setValueAtTime(.0001,t+d);g.gain.exponentialRampToValueAtTime(.4,t+d+.02);g.gain.exponentialRampToValueAtTime(.0001,t+d+.18);o.connect(g).connect(ac.destination);o.start(t+d);o.stop(t+d+.2)})}catch(e){}
+  try{navigator.vibrate&&navigator.vibrate([300,150,300,150,300])}catch(e){}
+}
+function unlockAudio(){try{ac=ac||new (window.AudioContext||window.webkitAudioContext)();if(ac.state==='suspended')ac.resume()}catch(e){}}
+async function wake(on){
+  try{if(on&&!wl&&navigator.wakeLock){wl=await navigator.wakeLock.request('screen');wl.addEventListener('release',()=>{wl=null})}
+    if(!on&&wl){await wl.release();wl=null}}catch(e){}
+}
+function tSave(){lsSet(TK,T)}
+function tNow(){
+  if(T.mode==='sw')return T.acc+(T.run?Date.now()-T.t0:0);
+  return T.run?T.end-Date.now():T.rem;
+}
+function tDraw(){
+  const el=$('#tm');let ms=tNow();
+  if(T.mode==='cd'&&T.run&&ms<=0){T.run=false;T.rem=0;tSave();beep();endShown=Date.now();wake(false)}
+  const ended=T.mode==='cd'&&!T.run&&T.rem<=0&&endShown&&Date.now()-endShown<8000;
+  el.classList.toggle('cd',T.mode==='cd');el.classList.toggle('end',!!ended);
+  $('#tm-mode').textContent=T.mode==='sw'?'Cronometro':ended?'Recupero finito: via!':'Recupero';
+  $('#tm-t').textContent=T.mode==='sw'?fmt(tNow()):fmt(tNow(),true);
+  $('#tm-go').textContent=T.run?'Pausa':(T.mode==='sw'&&T.acc>0)||(T.mode==='cd'&&T.rem>0)?'Riprendi':'Avvia';
+  const need=T.run||ended;
+  if(need&&!tick)tick=setInterval(tDraw,250);
+  if(!need&&tick){clearInterval(tick);tick=null}
+}
+function startRest(sec){
+  if(!sec)return;unlockAudio();
+  T={mode:'cd',run:true,t0:0,acc:0,end:Date.now()+sec*1000,rem:sec*1000};endShown=0;tSave();wake(true);tDraw();
+}
+function tToggle(){
+  unlockAudio();endShown=0;
+  if(T.mode==='sw'){if(T.run){T.acc+=Date.now()-T.t0;T.run=false}else{T.t0=Date.now();T.run=true}}
+  else{if(T.run){T.rem=T.end-Date.now();T.run=false}else if(T.rem>0){T.end=Date.now()+T.rem;T.run=true}else{T={mode:'sw',run:true,t0:Date.now(),acc:0,end:0,rem:0}}}
+  wake(T.run);tSave();tDraw();
+}
+function tReset(){T={mode:'sw',run:false,t0:0,acc:0,end:0,rem:0};endShown=0;wake(false);tSave();tDraw()}
+function tAdd(sec){
+  if(T.mode!=='cd'){startRest(Math.max(0,sec));return}
+  if(T.run)T.end=Math.max(Date.now(),T.end+sec*1000);else T.rem=Math.max(0,T.rem+sec*1000);
+  tSave();tDraw();
+}
+document.addEventListener('visibilitychange',()=>{if(document.visibilityState==='visible'){if(T.run&&T.mode==='cd')wake(true);tDraw()}});
 
 // ---------- GitHub ----------
 function ghCfg(){const c=lsGet(CK,null);return c&&c.token&&c.owner&&c.repo?{branch:'main',path:'log.json',...c}:null}
@@ -323,14 +406,14 @@ function itemHTML(it,d,date){
     h+='<div class="sets">';
     for(let i=0;i<it.s;i++){
       const s=arr[i]||{},l=(L&&L.a[i])||{};
-      h+='<div class="set"><span class="sn">'+(i+1)+'</span><input id="f-'+it.id+'-'+i+'-kg" inputmode="decimal" data-ex="'+it.id+'" data-i="'+i+'" data-f="kg" placeholder="'+esc(l.kg||'kg')+'" value="'+esc(s.kg||'')+'" aria-label="Serie '+(i+1)+' kg"><span class="u">kg</span><input id="f-'+it.id+'-'+i+'-r" inputmode="numeric" data-ex="'+it.id+'" data-i="'+i+'" data-f="r" placeholder="'+esc(l.r||'rip')+'" value="'+esc(s.r||'')+'" aria-label="Serie '+(i+1)+' ripetizioni"><span class="u">rip</span><button class="ok'+(s.ok?' on':'')+'" data-ex="'+it.id+'" data-i="'+i+'" data-f="ok" aria-pressed="'+(s.ok?'true':'false')+'" aria-label="Serie '+(i+1)+' fatta">✓</button></div>';
+      h+='<div class="set"><span class="sn">'+(i+1)+'</span><input id="f-'+it.id+'-'+i+'-kg" inputmode="decimal" data-ex="'+it.id+'" data-i="'+i+'" data-f="kg" placeholder="'+esc(l.kg||'kg')+'" value="'+esc(s.kg||'')+'" aria-label="Serie '+(i+1)+' kg"><span class="u">kg</span><input id="f-'+it.id+'-'+i+'-r" inputmode="numeric" data-ex="'+it.id+'" data-i="'+i+'" data-f="r" placeholder="'+esc(l.r||'rip')+'" value="'+esc(s.r||'')+'" aria-label="Serie '+(i+1)+' ripetizioni"><span class="u">rip</span><button class="ok'+(s.ok?' on':'')+'" data-ex="'+it.id+'" data-i="'+i+'" data-f="ok" data-r="'+esc(it.rest||'')+'" aria-pressed="'+(s.ok?'true':'false')+'" aria-label="Serie '+(i+1)+' fatta">✓</button></div>';
     }
     h+='</div>';
     if(L)h+='<p class="last">Ultima volta ('+shortDate(L.date)+'): '+L.a.filter(x=>x&&(x.kg||x.r)).map(x=>esc((x.kg||'–')+' kg × '+(x.r||'–'))).join(' · ')+'</p>';
   }else{
     const arr=(d.sets&&d.sets[it.id])||[];
     h+='<div class="chips">';
-    for(let i=0;i<it.s;i++){const on=arr[i]&&arr[i].ok;h+='<button class="chip'+(on?' on':'')+'" data-ex="'+it.id+'" data-i="'+i+'" data-f="ok" aria-pressed="'+(on?'true':'false')+'" aria-label="Serie '+(i+1)+' fatta">'+(it.s>1?i+1:'✓')+'</button>'}
+    for(let i=0;i<it.s;i++){const on=arr[i]&&arr[i].ok;h+='<button class="chip'+(on?' on':'')+'" data-ex="'+it.id+'" data-i="'+i+'" data-f="ok" data-r="'+esc(it.rest||'')+'" aria-pressed="'+(on?'true':'false')+'" aria-label="Serie '+(i+1)+' fatta">'+(it.s>1?i+1:'✓')+'</button>'}
     h+='</div>';
   }
   return h+'</div>';
@@ -426,6 +509,11 @@ document.addEventListener('click',e=>{
   if(b.id==='t-set'){show('set');return}
   if(b.id==='t-today'){go(ymd(new Date()));return}
   if(b.id==='sync'){sync(true);return}
+  if(b.id==='tm-go'){tToggle();return}
+  if(b.id==='tm-rst'){tReset();return}
+  if(b.id==='tm-more'){const p=$('#tm-ps');p.hidden=!p.hidden;b.setAttribute('aria-expanded',!p.hidden);return}
+  if(b.dataset.rest){startRest(+b.dataset.rest);return}
+  if(b.dataset.add){tAdd(+b.dataset.add);return}
   if(b.id==='gh-forget'){const c=lsGet(CK,{})||{};delete c.token;lsSet(CK,c);$('#gh-token').value='';$('#gh-out').textContent='Token cancellato da questo browser.';return}
   if(b.id==='exp'){
     const blob=new Blob([JSON.stringify({version:1,docs},null,1)],{type:'application/json'});
@@ -440,6 +528,7 @@ document.addEventListener('click',e=>{
     for(let j=0;j<=i;j++)if(!a[j])a[j]={};
     a[i].ok=!a[i].ok;
     b.classList.toggle('on',a[i].ok);b.setAttribute('aria-pressed',a[i].ok);save(cur);
+    if(a[i].ok&&b.dataset.r)startRest(parseRest(b.dataset.r));
   }
 });
 document.addEventListener('input',e=>{
@@ -487,6 +576,7 @@ async function start(){
   renderDay();
   if(ghCfg())sync(false);
 }
+tDraw();
 start();
 }
 </script>
