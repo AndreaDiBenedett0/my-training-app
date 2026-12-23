@@ -3,7 +3,7 @@
   "doc": "https://claude.ai/artifact/6rhcGHp95sPH7CemL7iTuT",
   "phases": [
     {"id": "hol", "n": "Vacanze di Natale", "f": "Tecnica e campetto", "a": "2026-12-21", "b": "2027-01-03", "mode": "tecnica", "tec": 3, "map": {"A": "b1A", "B": "b1B"}, "skip": {"pogo": "2026-12-28", "iso": "2099-01-01"},
-      "days": {"2026-12-21": ["squadra"], "2026-12-22": ["A"], "2026-12-23": ["mobilita"], "2026-12-24": ["snow"], "2026-12-25": ["riposo"], "2026-12-26": ["B"], "2026-12-27": ["riposo"], "2026-12-28": ["A"], "2026-12-29": ["campetto"], "2026-12-30": ["B"], "2026-12-31": ["mobprev"], "2027-01-01": ["riposo"], "2027-01-02": ["campetto"], "2027-01-03": ["riposo"]}},
+      "days": {"2026-12-21": ["squadra"], "2026-12-22": ["A"], "2026-12-23": ["campetto"], "2026-12-24": ["B"], "2026-12-25": ["riposo"], "2026-12-26": ["A"], "2026-12-27": ["riposo"], "2026-12-28": ["snow"], "2026-12-29": ["mobprev"], "2026-12-30": ["A"], "2026-12-31": ["campetto"], "2027-01-01": ["riposo"], "2027-01-02": ["B"], "2027-01-03": ["riposo"]}},
     {"id": "avvio", "n": "Avvio", "f": "Tecnica e test", "a": "2027-01-04", "b": "2027-01-10", "sch": "season", "mode": "tecnica", "tec": 2, "match": 1, "map": {"A": "b1A", "B": "b1B"}, "days": {"2027-01-09": ["test"]}},
     {"id": "b1", "n": "Blocco 1", "f": "Base di forza", "a": "2027-01-11", "b": "2027-02-07", "sch": "season", "blk": 1, "match": 1, "map": {"A": "b1A", "B": "b1B", "sprint": "spr1"}},
     {"id": "b2", "n": "Blocco 2", "f": "Forza massima", "a": "2027-02-08", "b": "2027-03-07", "sch": "season", "blk": 1, "match": 1, "map": {"A": "b2A", "B": "b2B", "sprint": "spr2"}},
@@ -35,7 +35,7 @@
     "riposo": {"n": "Riposo", "sh": "Riposo", "d": "Riposo completo. Al massimo una camminata."},
     "libero": {"n": "Giorno libero", "sh": "Libero", "d": "Nessuna seduta prevista: beach volley, bici o riposo."},
     "pausa": {"n": "Pausa attiva", "sh": "Pausa", "d": "Niente palestra strutturata: sport diversi, beach volley leggero, mobilità. Fai la prevenzione della spalla 2-3 volte a settimana."},
-    "snow": {"n": "Snowboard", "sh": "Snowboard", "d": "Conta come seduta per le gambe. Domani riposo."},
+    "snow": {"n": "Snowboard", "sh": "Snowboard", "d": "Conta come seduta per le gambe. Ieri riposo, domani solo mobilità."},
     "beach": {"n": "Beach volley o campetto", "sh": "Beach", "d": "Libero: salti e spostamenti sulla sabbia, con atterraggi più morbidi."},
     "mobilita": {"n": "Mobilità", "sh": "Mobilità", "d": "Riposo, oppure 15-20 minuti leggeri.", "it": [
       {"id": "mob-cav", "n": "Mobilità caviglia, ginocchio al muro", "s": 2, "r": "10 per lato", "t": "c"},
